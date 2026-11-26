@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso 360° Showy</title>
+<meta name="description" content="Curso 360° de Showy Barber Studio: 6 días presenciales, de 7:30 a 10:30 a. m., para subir de nivel como barbero.">
+<!--
+  PÍXELES (pegar al publicar en el dominio de Showy):
+  - Meta Pixel: pegar aquí el código base (fbq). Eventos estándar ya conectados: Lead (envío del formulario) y Contact (clic a WhatsApp).
+  - TikTok Pixel: pegar aquí el código base (ttq). Eventos: SubmitForm y Contact.
+  - Eventos personalizados (fbq trackCustom + window.dataLayer, listos para GTM):
+    CTA_Click, WhatsApp_Click, Module_View, Form_Start, Scroll_50, Scroll_90.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: premium urban barbershop, editorial and cinematic, direct but not pushy
+   IDEA walking into Showy's studio: black chair leather, bone paper, a red cut of the barber pole
+   PICTURE the instructor portrait full-bleed in the hero; then the kit box, the module stage, the before/after slider
+   COLOUR black ground, bone panels, red only for action and progress
+   TYPE Big Shoulders Display (condensed, signage) + Inter
+   LAYOUT laptop: portrait bleeds right, headline bottom-left; phone: portrait band, headline over its foot, sticky CTA */
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#141416;--panel2:#1a1a1d;--line:#2a2a2e;--ink:#f4f2ee;--mute:#b4b1ab;--bone:#efebe4;--boneink:#121212;--bonemute:#4b4843;--red:#d42a20;--redh:#b3201a;--cta:#f2c230;--ctah:#e0ad17;--ctaink:#141210;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;font-weight:800;line-height:.98;letter-spacing:-.005em;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,72px);text-transform:uppercase}
+h3{font-size:26px;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{color:var(--mute);font-size:18px;max-width:58ch}
+.eyebrow{color:var(--red);font-weight:700;font-size:14px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s var(--ease),box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--cta);color:var(--ctaink);box-shadow:0 0 0 0 rgba(242,194,48,0)}
+.btn-red:hover{background:var(--ctah);box-shadow:0 8px 24px -8px rgba(242,194,48,.55)}
+.bone .btn-red,.price-card .btn-red{box-shadow:inset 0 0 0 1.5px rgba(20,18,16,.18)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #44444a}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+/* progress + announce + nav */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.announce{background:var(--red);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:9px 16px;line-height:1.4}
+.announce a{color:#fff;margin-left:6px;white-space:nowrap}
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:rgba(11,11,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .35s var(--ease)}
+.nav.hide{transform:translateY(-100%)}
+.brand{font-weight:700;font-size:13px;letter-spacing:.32em;text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{text-decoration:none;color:var(--mute);font-size:15px;transition:color .2s}
+.nav nav a:hover,.nav nav a.on{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.nav nav a.btn-red,.nav nav a.btn-red:hover{color:var(--ctaink)}
+/* hero */
+.hero{position:relative;min-height:min(100svh,900px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;top:0;right:0;bottom:0;width:60%;z-index:-2;overflow:hidden}
+.hero-media img,.hero-media video{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 20%;will-change:transform}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 38%,rgba(11,11,12,.6) 55%,rgba(11,11,12,0) 75%),linear-gradient(0deg,var(--bg) 0,rgba(11,11,12,0) 30%)}
+.hero-in{padding:clamp(96px,12vw,160px) max(5vw,16px) clamp(64px,8vw,104px);max-width:1340px;width:100%;margin:0 auto;display:grid;gap:26px}
+.kicker{display:inline-flex;align-items:center;gap:10px;justify-self:start;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(212,42,32,.14);color:#ffb3ad;box-shadow:inset 0 0 0 1px rgba(212,42,32,.45)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,42,32,.7)}70%{box-shadow:0 0 0 8px rgba(212,42,32,0)}100%{box-shadow:0 0 0 0 rgba(212,42,32,0)}}
+.hero-h{font-size:clamp(56px,8.6vw,132px);font-weight:900;text-transform:uppercase;line-height:.86;max-width:9.5ch}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}
+.ln>span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.ln.red>span{color:var(--red)}
+.loaded .ln>span{transform:none}
+.loaded .ln:nth-child(2)>span{transition-delay:.14s}
+.hero-sub{font-size:clamp(18px,1.8vw,22px);font-weight:600;max-width:34ch;color:#e4e1dc}
+.hero-facts{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);font-size:15px}
+.hero-facts b{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:30px;font-weight:800;color:var(--ink);margin-right:6px;vertical-align:-3px}
+.hero-fade{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s}
+.loaded .hero-fade{opacity:1;transform:none}
+.scroll-ind{position:absolute;right:max(5vw,16px);bottom:32px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:var(--mute);text-decoration:none;font-weight:600}
+.scroll-ind span{width:1.5px;height:56px;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 40% no-repeat,#3a3a3e;animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{0%{background-position:0 -30px}100%{background-position:0 70px}}
+/* horario */
+.sched-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:16px 0 0}
+.stats div+div{padding-left:18px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:clamp(44px,5vw,64px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:14px}
+.dayline{margin-top:56px}
+.dl-label{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.dl-label b{color:var(--ink)}
+.dl-bar{position:relative;height:64px;border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.dl-class{position:absolute;top:0;bottom:0;left:10.714%;width:0;background:var(--red);display:flex;align-items:center;padding-left:12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;transition:width 1.1s var(--ease)}
+.dl-work{position:absolute;top:0;bottom:0;left:32.143%;right:0;display:flex;align-items:center;padding-left:14px;font-size:14px;color:var(--mute);opacity:0;transition:opacity .6s ease 1s;background:repeating-linear-gradient(-45deg,transparent 0 10px,rgba(255,255,255,.035) 10px 20px)}
+.run .dl-class{width:21.429%}
+.dl-class .sm{display:none}
+.run .dl-work{opacity:1}
+.dl-ticks{position:relative;height:22px;margin-top:8px;font-size:12px;color:#8d8a85}
+.dl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.week{margin-top:48px;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.week::before,.week-fill{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:17px;height:2px;background:var(--line)}
+.week-fill{background:var(--red);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.8s var(--ease) .2s}
+.run .week-fill{transform:scaleX(1)}
+.wd{position:relative;display:grid;justify-items:center;gap:8px;text-align:center}
+.wd i{width:36px;height:36px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;transition:background .3s,border-color .3s}
+.run .wd i{background:var(--red);border-color:var(--red)}
+.wd b{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:24px;font-weight:800}
+.wd small{color:var(--mute);font-size:13px;white-space:nowrap}
+/* módulos */
+.mod-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.explorer{margin-top:44px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:stretch}
+.tabs{display:grid;align-content:start;border-top:1px solid var(--line)}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:18px 4px;border-bottom:1px solid var(--line);position:relative;transition:color .25s}
+.tab::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--red);transition:width .5s var(--ease)}
+.tab .n{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:30px;font-weight:900;color:#4a4a50;transition:color .25s}
+.tab .t{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:clamp(24px,2.4vw,32px);font-weight:800;text-transform:uppercase;color:var(--mute);line-height:1;transition:color .25s}
+.tab .arr{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;color:var(--red)}
+.tab:hover .t,.tab[aria-selected=true] .t{color:var(--ink)}
+.tab[aria-selected=true] .n{color:var(--red)}
+.tab[aria-selected=true]::before{width:100%}
+.tab[aria-selected=true] .arr{opacity:1;transform:none}
+.tab:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:520px}
+.stage-media{position:relative;overflow:hidden;min-height:300px}
+.stage-media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform .8s var(--ease)}
+.stage-media .out{opacity:0;transform:scale(1.04)}
+.ph{display:grid;place-items:center;background:radial-gradient(120% 90% at 70% 20%,#26262a 0,#141416 60%);overflow:hidden}
+.ph::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(-45deg,transparent 0 46px,rgba(212,42,32,.07) 46px 50px)}
+.ph b{position:relative;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(160px,22vw,300px);line-height:.8;color:transparent;-webkit-text-stroke:2px #3a3a40}
+.ph svg{position:absolute;right:8%;bottom:10%;width:22%;max-width:120px;opacity:.55}
+.stage-txt{padding:26px 28px 28px;display:grid;gap:10px;border-top:1px solid var(--line);background:var(--panel)}
+.stage-txt .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.pips{display:flex;gap:6px}
+.pips i{width:18px;height:3px;border-radius:2px;background:#3a3a40;transition:background .3s}
+.pips i.on{background:var(--red)}
+.stage-txt h3{font-size:clamp(30px,3vw,40px);text-transform:uppercase}
+.stage-txt p{color:var(--mute);font-size:17px;max-width:52ch}
+.tag{justify-self:start;font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:4px 11px}
+.swap{animation:swap .5s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.inline-cta{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--line)}
+.inline-cta p{font-size:18px;color:var(--mute);max-width:56ch}
+.inline-cta p b{color:var(--ink)}
+.cupo-live{color:#ff8a80;font-weight:700}
+/* experiencia */
+.acts{margin-top:44px;display:flex;gap:12px;height:clamp(420px,56vw,600px)}
+.act{position:relative;flex:1;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:flex .7s var(--ease);cursor:default;outline-offset:3px}
+.act:hover,.act:focus-within,.act.on{flex:2.3}
+.act-media{position:absolute;inset:0}
+.act-media img,.act-media video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.act:hover .act-media img{transform:scale(1.04)}
+.act-media.ph b{font-size:clamp(120px,14vw,220px)}
+.act-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,12,.92) 0,rgba(11,11,12,.2) 55%,rgba(11,11,12,0) 100%)}
+.act-txt{position:absolute;left:0;right:0;bottom:0;padding:24px;display:grid;gap:8px}
+.act-txt .k{font-size:13px;color:var(--red);font-weight:700}
+.act{container-type:inline-size}
+.act-txt h3{font-size:clamp(26px,13cqi,64px);font-weight:900;text-transform:uppercase}
+.act-txt p{color:#d8d5cf;max-width:34ch;font-size:16px;opacity:.85}
+/* kit */
+.bone{background:var(--bone);color:var(--boneink)}
+.bone .lead{color:var(--bonemute)}
+.bone .eyebrow{color:var(--red)}
+.kit{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kitphoto{margin:0;border-radius:22px;overflow:hidden;background:#f5f2ed;clip-path:inset(18% 22% 18% 22% round 22px);transform:scale(1.04);transition:clip-path 1.2s var(--ease),transform 1.4s var(--ease)}
+.kitphoto img{width:100%;height:auto}
+.open .kitphoto{clip-path:inset(0 0 0 0 round 22px);transform:none}
+.kitlist{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid #cfc8bc}
+.kitlist li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid #cfc8bc;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.open .kitlist li{opacity:1;transform:none}
+.open .kitlist li:nth-child(1){transition-delay:.5s}
+.open .kitlist li:nth-child(2){transition-delay:.65s}
+.open .kitlist li:nth-child(3){transition-delay:.8s}
+.open .kitlist li:nth-child(4){transition-delay:.95s}
+.kitlist img{width:76px;height:76px;border-radius:12px;object-fit:cover;background:#111}
+.kitlist b{font-size:18px;line-height:1.3}
+.kitlist p{color:var(--bonemute);font-size:15px;margin-top:2px}
+/* evolución */
+.evo-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end}
+.ba{position:relative;margin-top:44px;border-radius:22px;overflow:hidden;height:clamp(420px,46vw,640px);background:#000;user-select:none;--p:50%}
+.ba-layer{position:absolute;inset:0}
+.ba-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ba-after img{filter:contrast(1.05)}
+.ba-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-before img{filter:grayscale(1) contrast(.85) brightness(.55)}
+.ba-after::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,11,12,.88) 0,rgba(11,11,12,.25) 55%,rgba(11,11,12,.1) 100%)}
+.ba-before::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.8) 0,rgba(11,11,12,.2) 60%)}
+.ba-txt{position:absolute;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(20px,4vw,48px);width:min(46%,440px)}
+.ba-before .ba-txt{left:0}
+.ba-after .ba-txt{right:0;text-align:right;align-items:flex-end}
+.ba-txt .k{font-size:13px;font-weight:700;color:var(--mute)}
+.ba-after .ba-txt .k{color:#ff8a80}
+.ba-txt h3{font-size:clamp(30px,4vw,56px);font-weight:900;text-transform:uppercase}
+.ba-before h3{color:#9b9893}
+.ba-txt ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.ba-before li{color:#a29f99}
+.ba-after li{color:#f1eee9}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;z-index:3;transform:translateX(-1px);pointer-events:none}
+.ba-handle i{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.ba-handle svg{width:22px;height:22px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ba input:focus-visible~.ba-handle i{outline:3px solid #fff;outline-offset:3px}
+.ba-hint{margin-top:14px;font-size:14px;color:var(--mute)}
+/* para quién */
+.who{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who>div{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:12px;align-content:start;transition:border-color .3s,transform .4s var(--ease)}
+.who>div:hover{border-color:#55555c;transform:translateY(-4px)}
+.who svg{width:56px;height:56px}
+.who p{color:var(--mute)}
+/* inversión + form */
+.buy{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.price-card{border-radius:24px;background:var(--bone);color:var(--boneink);padding:clamp(24px,4vw,44px);display:grid;gap:22px}
+.price-card .k{font-size:14px;font-weight:700;color:var(--red)}
+.price-card{container-type:inline-size}
+.price{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(44px,14cqi,120px);line-height:.85;white-space:nowrap}
+.price small{font-size:.3em;font-weight:800;color:var(--bonemute);margin-left:8px}
+.incl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #cfc8bc}
+.incl div{padding:16px 14px 16px 0;border-bottom:1px solid #cfc8bc}
+.incl div:not(:nth-child(3n+1)){padding-left:14px;border-left:1px solid #cfc8bc}
+.incl b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:34px;line-height:1;font-weight:900}
+.incl span{font-size:14px;color:var(--bonemute)}
+.scarce{border-radius:14px;background:var(--boneink);color:#d6d3cd;padding:16px 18px;display:grid;gap:10px;font-size:15px}
+.scarce b{color:#fff}
+.meter{height:8px;border-radius:99px;background:#2a2a2e;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--red);width:0;transition:width 1.2s var(--ease)}
+.count{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.price-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.price-ctas a.link{color:var(--boneink);font-weight:600;font-size:15px}
+.price-card .btn-red{flex:none}
+form{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;gap:16px;position:relative}
+.steps{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.steps span{display:inline-flex;align-items:center;gap:6px}
+.steps i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;background:#2a2a2e;color:var(--ink)}
+.steps .on i{background:var(--red)}
+.steps em{width:14px;height:1px;background:#44444a}
+form h3{font-size:36px;text-transform:uppercase}
+.fsub{color:var(--mute);font-size:15px}
+.field{display:grid;gap:6px}
+label{font-size:14px;font-weight:600}
+input,select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#0e0e10;border:1.5px solid #3a3a40;border-radius:12px;min-height:52px;padding:0 14px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover{border-color:#55555c}
+input:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(244,242,238,.12)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input::placeholder{color:#77757a}
+[aria-invalid=true]{border-color:var(--red)!important}
+.ok-field{border-color:#3d6b4a}
+.ferr{color:#ff8a80;font-size:13px;min-height:0}
+.ferr:empty{display:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);font-weight:400;cursor:pointer}
+.check input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--red);margin-top:1px}
+.err{color:#ff8a80;font-size:14px}
+.err:empty{display:none}
+.micro{font-size:13px;color:var(--mute);text-align:center}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(20,18,16,.25);border-top-color:var(--ctaink);animation:spin .7s linear infinite;display:none}
+.busy .spin{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done{display:none;gap:16px}
+.done.on{display:grid;animation:swap .6s var(--ease)}
+.tick{width:64px;height:64px}
+.tick circle{stroke-dasharray:190;stroke-dashoffset:190;animation:draw .7s var(--ease) forwards}
+.tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s var(--ease) .55s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.next{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:n}
+.next li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;color:var(--mute);font-size:15px;counter-increment:n}
+.next li::before{content:counter(n);width:26px;height:26px;border-radius:50%;background:#2a2a2e;color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.linkbtn{all:unset;cursor:pointer;color:var(--mute);font-size:14px;text-decoration:underline;justify-self:center}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
+.faq-side{display:grid;gap:18px;align-content:start}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 48px 22px 0;font-weight:600;font-size:18px;position:relative;transition:color .2s}
+summary:hover{color:#fff}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--mute),var(--mute)) center/14px 2px no-repeat,linear-gradient(var(--mute),var(--mute)) center/2px 14px no-repeat;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+.ans{overflow:hidden}
+.ans p{padding:0 0 22px;color:var(--mute);max-width:62ch}
+.pole{height:14px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--bone) 14px 28px,var(--bg) 28px 42px);background-size:59.4px 14px;animation:pole 4s linear infinite}
+@keyframes pole{to{background-position:59.4px 0}}
+/* cierre */
+.final{position:relative;overflow:hidden;isolation:isolate;min-height:min(92svh,820px);display:grid;align-items:center}
+.final-media{position:absolute;inset:0 0 0 40%;z-index:-2}
+.final-media img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) brightness(.5)}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 42%,rgba(11,11,12,.55) 70%,rgba(11,11,12,.75) 100%)}
+.final-in{display:grid;gap:24px;justify-items:start}
+.final h2{font-size:clamp(56px,9vw,132px);font-weight:900;line-height:.86;max-width:11ch}
+.final h2 span{color:var(--red)}
+footer{border-top:1px solid var(--line);padding:32px max(5vw,16px) 100px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mbar{display:none}
+@media(max-width:960px){
+.nav nav a:not(.btn){display:none}
+.explorer{grid-template-columns:minmax(0,1fr)}
+.tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border:0;padding-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:start;grid-template-columns:auto auto;gap:8px;padding:10px 16px;border:1px solid var(--line);border-radius:999px}
+.tab::before,.tab .arr{display:none}
+.tab .n{font-size:18px}
+.tab .t{font-size:20px}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink)}
+.tab[aria-selected=true] .t{color:var(--boneink)}
+.stage{min-height:0}
+.stage-media{aspect-ratio:4/3;min-height:0}
+.kit,.buy,.faq,.sched-head,.evo-head{grid-template-columns:minmax(0,1fr)}
+.acts{flex-direction:column;height:auto}
+.act{flex:none!important;height:clamp(300px,52vw,420px)}
+.who{grid-template-columns:minmax(0,1fr)}
+.who>div{grid-template-columns:56px minmax(0,1fr);column-gap:20px;align-items:start}
+.who>div svg{grid-row:span 2}
+.kitphoto{max-width:720px}
+}
+@media(max-width:900px) and (orientation:portrait){
+.hero{display:flex;flex-direction:column;min-height:0}
+.hero-media{position:relative;width:100%;height:min(86vw,620px);order:-1}
+.hero-shade{background:linear-gradient(0deg,var(--bg) 0,rgba(11,11,12,0) 40%);height:min(86vw,620px);inset:0 0 auto 0}
+.hero-in{padding-top:0;margin-top:-72px;position:relative}
+.hero-media img{inset:0;width:100%;height:100%}
+.scroll-ind{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+.hero{min-height:0}
+.hero-in{padding-top:48px;padding-bottom:48px;gap:18px}
+.hero-h{font-size:clamp(44px,7vw,84px)}
+.scroll-ind{display:none}
+.final{min-height:0}
+.act{height:300px}
+}
+@media(max-width:700px){
+.hero{min-height:0;align-items:stretch}
+.hero-media{position:relative;width:100%;height:min(86vw,520px);order:-1}
+.hero{display:flex;flex-direction:column}
+.hero-shade{background:linear-gradient(0deg,var(--bg) 0,rgba(11,11,12,0) 40%);height:min(86vw,520px);inset:0 0 auto 0}
+.hero-in{padding-top:0;margin-top:-72px;position:relative}
+.scroll-ind{display:none}
+.brand{font-size:11px;letter-spacing:.18em}
+.nav .btn{padding:0 14px}
+.stats div+div{padding-left:12px}
+.week{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+.week::before,.week-fill{display:none}
+.acts{flex-direction:column;height:auto}
+.act{flex:none!important;height:300px}
+.who,.incl,.row2{grid-template-columns:minmax(0,1fr)}
+.incl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.incl div:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+.incl div:nth-child(2n){padding-left:14px;border-left:1px solid #cfc8bc}
+.ba{height:min(135vw,640px)}
+.ba-txt{width:50%;padding:16px;justify-content:flex-end;padding-bottom:28px}
+.ba-txt ul{font-size:13px}
+.ba-txt h3{font-size:24px}
+.final-media{inset:0}
+.final::before{background:linear-gradient(0deg,var(--bg) 30%,rgba(11,11,12,.6) 100%)}
+.final{align-items:end}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(11,11,12,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ease)}
+.mbar.show{transform:none}
+.mbar .btn{flex:1;min-height:48px;padding:0 12px}
+.inline-cta .ctas,.final .ctas,.hero .ctas{width:100%}
+.inline-cta .btn,.final .btn,.hero .ctas .btn{flex:1 1 100%}
+.btn{white-space:normal;text-align:center}
+.hero-media img{inset:0;width:100%;height:100%}
+.ba-txt{width:47%}
+.ba-txt h3{font-size:18px}
+.ba-txt ul{font-size:12.5px;gap:6px}
+.ba-txt .k{font-size:12px}
+}
+@media(max-width:600px){
+.dl-class .lg{display:none}
+.dl-class .sm{display:inline}
+.dl-ticks span:nth-child(2),.dl-ticks span:nth-child(4),.dl-ticks span:nth-child(6),.dl-ticks span:nth-child(7){display:none}
+.dl-bar{height:56px}
+.stage-txt{padding:20px}
+.stage-txt .meta{flex-wrap:wrap}
+}
+@media(max-width:420px){
+.brand .b2{display:none}
+.brand{font-size:14px;letter-spacing:.28em}
+.nav .btn{font-size:14px;padding:0 14px;white-space:nowrap}
+.ba-txt{width:48%;padding:12px 10px 22px}
+.ba-txt h3{font-size:17px}
+.ba-txt ul{font-size:12px}
+.hero-facts{gap:8px 18px}
+.price-ctas .link{font-size:14px}
+.who h3{font-size:22px;hyphens:auto}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+[data-reveal]{opacity:1;transform:none}
+.ln>span{transform:none}
+.hero-fade{opacity:1;transform:none}
+.kitphoto{clip-path:none;transform:none}
+.kitlist li{opacity:1;transform:none}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="announce" id="announce"><span id="announceTxt">Grupo reducido y 100 % presencial: cupos limitados por grupo.</span> <a href="#registro" data-cta="barra">Separar mi cupo</a></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="Showy Barber Studio">SHOWY<span class="b2"> BARBER STUDIO</span></a>
+  <nav aria-label="Secciones">
+    <a href="#horario">Horario</a>
+    <a href="#modulos">Módulos</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#kit">Kit</a>
+    <a href="#inversion">Inversión</a>
+    <a class="btn btn-red" href="#registro" data-cta="menu">Separar mi cupo</a>
+  </nav>
+</header>
+
+<main>
+<!-- 1. HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-media" id="heroMedia">
+    <!-- Para usar video: CONFIG.media.heroVideo = 'ruta/al/video.mp4' (se muestra en lugar de la foto) -->
+    <img id="heroImg" src="img/instructor.jpg" alt="Instructor de Showy Barber Studio" width="900" height="1400" fetchpriority="high">
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="kicker hero-fade"><span class="dot" aria-hidden="true"></span><span id="heroChip">Curso 360° Showy · cupos limitados por grupo</span></p>
+    <h1 class="hero-h"><span class="ln"><span>No es solo cortar.</span></span><span class="ln red"><span>Es subir de nivel.</span></span></h1>
+    <p class="hero-sub hero-fade">Técnica, criterio y visión de negocio, aprendidos en el estudio de Showy. Tu siguiente nivel empieza a las 7:30.</p>
+    <ul class="hero-facts hero-fade">
+      <li><b>6</b>días</li>
+      <li><b>18</b>horas</li>
+      <li><b>100 %</b>presencial</li>
+      <li><b>L–S</b>7:30 a 10:30 a. m.</li>
+    </ul>
+    <div class="ctas hero-fade">
+      <a class="btn btn-red" href="#registro" data-cta="hero">Separar mi cupo</a>
+      <a class="btn btn-ghost wa" href="#" data-ctx="hero">Preguntar por WhatsApp</a>
+    </div>
+  </div>
+  <a class="scroll-ind" href="#horario"><span aria-hidden="true"></span>Desliza</a>
+</section>
+
+<!-- 2. HORARIO -->
+<section class="band" id="horario">
+  <div class="wrap">
+    <div class="sched-head" data-reveal>
+      <div>
+        <p class="eyebrow">Sin dejar de trabajar</p>
+        <h2>Aprendes de madrugada. Vuelves a tu silla.</h2>
+        <p class="lead" style="margin-top:18px">Tres horas diarias, antes de que llegue tu primer cliente. Terminas la clase y sigues tu jornada.</p>
+      </div>
+      <div class="stats" id="stats">
+        <div><b data-count="6">6</b><span>días, lunes a sábado</span></div>
+        <div><b data-count="3">3</b><span>horas al día</span></div>
+        <div><b data-count="18">18</b><span>horas de formación</span></div>
+      </div>
+    </div>
+    <div id="timeline">
+      <div class="dayline" data-reveal>
+        <div class="dl-label"><span><b>Un día del curso</b></span><span>7:30 a 10:30 a. m.</span></div>
+        <div class="dl-bar" role="img" aria-label="Clase de 7:30 a 10:30 de la mañana; después, tu jornada en la barbería">
+          <div class="dl-class"><span class="lg">Curso 360°</span><span class="sm">Clase</span></div>
+          <div class="dl-work">Después, tu silla y tus clientes</div>
+        </div>
+        <div class="dl-ticks" aria-hidden="true">
+          <span style="left:0%;transform:none">6 a. m.</span><span style="left:14.29%">8</span><span style="left:28.57%">10</span><span style="left:42.86%">12 m.</span><span style="left:57.14%">2 p. m.</span><span style="left:71.43%">4</span><span style="left:85.71%">6</span><span style="left:100%;transform:translateX(-100%)">8 p. m.</span>
+        </div>
+      </div>
+      <div class="week" data-reveal aria-label="Lunes a sábado, de 7:30 a 10:30 a. m.">
+        <div class="week-fill" aria-hidden="true"></div>
+        <div class="wd"><i>1</i><b>Lun</b><small>7:30–10:30</small></div>
+        <div class="wd"><i>2</i><b>Mar</b><small>7:30–10:30</small></div>
+        <div class="wd"><i>3</i><b>Mié</b><small>7:30–10:30</small></div>
+        <div class="wd"><i>4</i><b>Jue</b><small>7:30–10:30</small></div>
+        <div class="wd"><i>5</i><b>Vie</b><small>7:30–10:30</small></div>
+        <div class="wd"><i>6</i><b>Sáb</b><small>7:30–10:30</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MÓDULOS -->
+<section class="band" id="modulos" style="padding-top:0">
+  <div class="wrap">
+    <div class="mod-head" data-reveal>
+      <div>
+        <p class="eyebrow">Lo que vas a aprender</p>
+        <h2>Seis módulos. Un barbero completo.</h2>
+      </div>
+      <p class="lead">La técnica que se ve en la silla y lo que hace que la silla se llene. Toca cada módulo para explorarlo.</p>
+    </div>
+    <div class="explorer" data-reveal>
+      <div class="tabs" role="tablist" aria-label="Módulos del Curso 360°" id="tabs"></div>
+      <div class="stage" role="tabpanel" id="stage" aria-live="polite">
+        <div class="stage-media" id="stageMedia"></div>
+        <div class="stage-txt" id="stageTxt"></div>
+      </div>
+    </div>
+    <div class="inline-cta" data-reveal>
+      <p><span class="cupo-live" hidden></span><b>¿Quieres saber cómo se trabaja cada módulo?</b> Pregúntale directamente al equipo de Showy.</p>
+      <div class="ctas"><a class="btn btn-red" href="#registro" data-cta="modulos">Separar mi cupo</a><a class="btn btn-ghost wa" href="#" data-ctx="modulos">Preguntar por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SHOWY EN ACCIÓN -->
+<section class="band" id="experiencia" style="padding-top:0">
+  <div class="wrap">
+    <div data-reveal>
+      <p class="eyebrow">Formación que se vive</p>
+      <h2>Showy en acción</h2>
+      <p class="lead" style="margin-top:18px">Presencial, semipersonalizada y práctica: acompañamiento cercano y aprendizaje aplicado a tu desarrollo como barbero.</p>
+    </div>
+    <div class="acts" id="acts" data-reveal>
+      <div class="act on" tabindex="0">
+        <div class="act-media" data-slot="aprende"><img src="img/instructor.jpg" alt="Instructor de Showy Barber Studio" loading="lazy" decoding="async"></div>
+        <div class="act-shade"></div>
+        <div class="act-txt"><span class="k">01 · Presencial</span><h3>Aprende</h3><p>Todo pasa en el estudio, con el instructor a tu lado desde el primer día.</p></div>
+      </div>
+      <div class="act" tabindex="0">
+        <div class="act-media ph" data-slot="practica" aria-hidden="true"><b>P</b></div>
+        <div class="act-shade"></div>
+        <div class="act-txt"><span class="k">02 · Práctica</span><h3>Practica</h3><p>Herramienta en mano y corrección en el momento: grupo reducido, semipersonalizado.</p></div>
+      </div>
+      <div class="act" tabindex="0">
+        <div class="act-media ph" data-slot="evoluciona" aria-hidden="true"><b>E</b></div>
+        <div class="act-shade"></div>
+        <div class="act-txt"><span class="k">03 · Crecimiento</span><h3>Evoluciona</h3><p>Técnica, criterio y visión para llevar tu trabajo al siguiente nivel.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. KIT -->
+<section class="band bone" id="kit">
+  <div class="wrap kit" id="kitWrap">
+    <figure class="kitphoto">
+      <img src="img/kit-hero.jpg" alt="Caja negra del Curso 360° abierta: capa con SHOWY bordado en rojo, latas de pomada, frasco de producto, libreta con lápiz y cuadernillo de bienvenida" width="1200" height="1018" loading="lazy" decoding="async">
+    </figure>
+    <div>
+      <p class="eyebrow">Kit de bienvenida</p>
+      <h2>No recibes solo un curso. Recibes una experiencia.</h2>
+      <p class="lead" style="margin-top:16px">El primer día te entregamos tu caja personalizada. Esto es lo que encuentras al abrirla:</p>
+      <ul class="kitlist">
+        <li><img src="img/kit-capa.jpg" alt="" width="240" height="240" loading="lazy"><div><b>Capa personalizada</b><p>La tuya, para trabajar con ella desde la primera clase.</p></div></li>
+        <li><img src="img/kit-libreta.jpg" alt="" width="240" height="240" loading="lazy"><div><b>Libreta y lápiz</b><p>Para anotar cada técnica y lo que te corrige el instructor.</p></div></li>
+        <li><img src="img/kit-productos.jpg" alt="" width="240" height="240" loading="lazy"><div><b>Kit de productos</b><p>Para practicar styling y acabados durante la semana.</p></div></li>
+        <li><img src="img/kit-material.jpg" alt="" width="240" height="240" loading="lazy"><div><b>Información y material del curso</b><p>Los 6 módulos por escrito, para repasar cuando termines.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. EVOLUCIÓN -->
+<section class="band" id="evolucion">
+  <div class="wrap">
+    <div class="evo-head" data-reveal>
+      <div>
+        <p class="eyebrow">Tu evolución</p>
+        <h2>De repetir a evolucionar.</h2>
+      </div>
+      <p class="lead">Lo que cambia no es solo el corte: es cómo ves tu trabajo. Desliza para ver la diferencia.</p>
+    </div>
+    <div class="ba" id="ba" data-reveal>
+      <div class="ba-layer ba-after">
+        <img src="img/instructor.jpg" alt="" loading="lazy" decoding="async">
+        <div class="ba-txt"><span class="k">Con el Curso 360°</span><h3>Aprender, refinar y evolucionar</h3><ul><li>Técnica corregida en vivo</li><li>Tijera, color, tricología e imagen</li><li>Criterio para asesorar a cada cliente</li><li>Una marca y un contenido propios</li></ul></div>
+      </div>
+      <div class="ba-layer ba-before" aria-hidden="true">
+        <img src="img/instructor.jpg" alt="" loading="lazy" decoding="async">
+        <div class="ba-txt"><span class="k">Sin formación</span><h3>Seguir repitiendo</h3><ul><li>El mismo corte de siempre</li><li>Aprender solo, sin corrección</li><li>Un solo servicio</li></ul></div>
+      </div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Comparar: seguir repitiendo frente a aprender y evolucionar">
+      <div class="ba-handle" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
+    </div>
+    <p class="ba-hint">Arrastra el control o usa las flechas del teclado.</p>
+  </div>
+</section>
+
+<!-- 7. PARA QUIÉN -->
+<section class="band" style="padding-top:0" id="paraquien">
+  <div class="wrap">
+    <div data-reveal>
+      <p class="eyebrow">¿Es para mí?</p>
+      <h2>Si te ves aquí, este curso es para ti.</h2>
+    </div>
+    <div class="who" data-reveal>
+      <div>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="16" width="20" height="34" rx="6"/><path d="M20 16V8h16v8M22 8V5M28 8V5M34 8V5"/><circle cx="28" cy="33" r="3" fill="#d42a20" stroke="none"/></svg>
+        <h3>Ya cortas y quieres más</h3><p>Técnica limpia, más servicios y cobrar lo que vale tu trabajo.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="40" r="6"/><circle cx="28" cy="44" r="6"/><path d="M20 35l20-26M25 38l-3-18"/><path d="M40 9l6 0 0 6" stroke="#d42a20"/></svg>
+        <h3>Quieres profesionalizarte</h3><p>Una formación seria, con corrección en vivo.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h40l-4-12H12z"/><path d="M10 22v26h36V22"/><rect x="22" y="32" width="12" height="16"/><path d="M8 22c0 4 4 6 8 6s8-2 8-6c0 4 4 6 8 6s8-2 8-6c0 4 4 6 8 6" stroke="#d42a20"/></svg>
+        <h3>Tienes tu propia silla o local</h3><p>Que tu marca y tu contenido atraigan clientes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pole" aria-hidden="true"></div>
+
+<!-- 8. INVERSIÓN + FORMULARIO -->
+<section class="band" id="inversion">
+  <div class="wrap">
+    <div data-reveal style="margin-bottom:40px">
+      <p class="eyebrow">Inversión</p>
+      <h2>Invierte en tu conocimiento.</h2>
+    </div>
+    <div class="buy">
+      <div class="price-card" data-reveal>
+        <span class="k">Curso 360° Showy · inversión total</span>
+        <p class="price">$3.000.000<small>COP</small></p>
+        <div class="incl">
+          <div><b>6</b><span>días, lunes a sábado</span></div>
+          <div><b>18 h</b><span>de formación</span></div>
+          <div><b>6</b><span>módulos, de la técnica al negocio</span></div>
+          <div><b>100 %</b><span>presencial</span></div>
+          <div><b>Grupo</b><span>reducido, con acompañamiento cercano</span></div>
+          <div><b>Kit</b><span>caja con capa, libreta, productos y material</span></div>
+        </div>
+        <div class="scarce" id="scarce">
+          <p id="scarceTxt"><b>Cupos limitados.</b> El curso es semipersonalizado: el grupo es pequeño para que el instructor vea tu trabajo.</p>
+          <div class="meter" id="meter" hidden><span id="meterFill"></span></div>
+          <p class="count" id="countdown" hidden></p>
+        </div>
+        <div class="price-ctas">
+          <a class="btn btn-red" href="#registro" data-cta="inversion">Separar mi cupo</a>
+          <a class="link wa" href="#" data-ctx="inversion">¿Prefieres preguntar primero? Escríbenos</a>
+        </div>
+      </div>
+
+      <form id="registro" novalidate aria-labelledby="ftitle" data-reveal>
+        <div id="fbody" style="display:grid;gap:16px">
+          <div class="steps" aria-hidden="true"><span class="on"><i>1</i>Tus datos</span><em></em><span><i>2</i>WhatsApp</span><em></em><span><i>3</i>Tu cupo</span></div>
+          <h3 id="ftitle">Separa tu cupo</h3>
+          <p class="fsub">Déjanos tus datos y te escribimos por WhatsApp con la fecha y las formas de pago. No se paga nada en esta página.</p>
+          <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Ej. Juan Pérez" required aria-describedby="e-nombre"><span class="ferr" id="e-nombre"></span></div>
+          <div class="row2">
+            <div class="field"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 300 123 4567" required aria-describedby="e-tel"><span class="ferr" id="e-tel"></span></div>
+            <div class="field"><label for="ciudad">Ciudad</label><input id="ciudad" name="ciudad" autocomplete="address-level2" placeholder="Ej. Pereira" required aria-describedby="e-ciudad"><span class="ferr" id="e-ciudad"></span></div>
+          </div>
+          <div class="field"><label for="perfil">¿En qué punto estás?</label>
+            <select id="perfil" name="perfil" required aria-describedby="e-perfil">
+              <option value="">Elige una opción</option>
+              <option>Estoy empezando en la barbería</option>
+              <option>Ya corto, tengo menos de 2 años</option>
+              <option>Soy barbero con experiencia</option>
+              <option>Tengo mi propia barbería o silla</option>
+            </select><span class="ferr" id="e-perfil"></span>
+          </div>
+          <label class="check" for="ok"><input id="ok" type="checkbox" required> Acepto que Showy Barber Studio me contacte por WhatsApp sobre el Curso 360° y trate mis datos para ese fin.</label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn btn-red" type="submit" id="sendBtn"><span class="spin" aria-hidden="true"></span><span id="sendTxt">Separar mi cupo</span></button>
+          <p class="micro">Te respondemos por WhatsApp. Tus datos solo se usan para contactarte sobre el curso.</p>
+        </div>
+        <div class="done" id="done" aria-live="polite">
+          <svg class="tick" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke="#d42a20" stroke-width="3"/><path d="M20 33l8 8 16-17" stroke="#f4f2ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>¡Listo, <span id="dname"></span>!</h3>
+          <p class="fsub">Tus datos están listos. Para completar tu solicitud, envíanos el mensaje por WhatsApp:</p>
+          <ol class="next"><li>Toca «Continuar en WhatsApp»: el mensaje ya va escrito.</li><li>Envíalo tal cual.</li><li>Te respondemos con la fecha, las formas de pago y cómo separar tu cupo.</li></ol>
+          <a class="btn btn-red" id="dlink" href="#" target="_blank" rel="noopener">Continuar en WhatsApp</a>
+          <p class="micro">WhatsApp de Showy: +57 322 884 2836</p>
+          <button class="linkbtn" type="button" id="editBtn">Corregir mis datos</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section class="band" style="padding-top:0" id="faq">
+  <div class="wrap faq">
+    <div class="faq-side" data-reveal>
+      <h2>Preguntas frecuentes</h2>
+      <p class="lead">¿No encuentras tu respuesta? Escríbenos y te contamos.</p>
+      <div><a class="btn btn-ghost wa" href="#" data-ctx="faq">Preguntar por WhatsApp</a></div>
+    </div>
+    <div data-reveal>
+      <details><summary>¿Cuándo empieza la próxima cohorte?</summary><div class="ans"><p>Abrimos grupos durante el año. Déjanos tus datos y te escribimos con la fecha más cercana y los cupos disponibles.</p></div></details>
+      <details><summary>Trabajo todo el día, ¿puedo hacerlo?</summary><div class="ans"><p>Sí, para eso es el horario: lunes a sábado de 7:30 a 10:30 a. m. Terminas a tiempo para abrir tu silla.</p></div></details>
+      <details><summary>¿Dónde es el curso?</summary><div class="ans"><p>Es presencial, en el estudio de Showy Barber Studio. Te enviamos la ubicación exacta al confirmar tu cupo.</p></div></details>
+      <details><summary>¿Qué incluye la inversión?</summary><div class="ans"><p>Los 6 días de formación (18 horas), el acompañamiento del instructor y tu caja personalizada: capa, libreta y lápiz, kit de productos y el material del curso.</p></div></details>
+      <details><summary>¿Cómo aparto mi cupo?</summary><div class="ans"><p>Regístrate en el formulario o escríbenos por WhatsApp. Te contamos las formas de pago y cómo separar tu lugar.</p></div></details>
+      <details><summary>¿Y si mejor espero al próximo grupo?</summary><div class="ans"><p>Puedes hacerlo. Solo ten en cuenta que cada grupo es reducido, así que los cupos son limitados. Si quieres asegurar tu lugar, escríbenos y te contamos la fecha más cercana.</p></div></details>
+      <details><summary>¿Sirve si ya sé hacer fades?</summary><div class="ans"><p>Sí. Además de técnica, trabajas tijera, color, tricología, asesoría de imagen y el módulo de negocio, marca y contenido, que es el que convierte tu habilidad en clientes.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CIERRE -->
+<section class="band final" id="cierre">
+  <div class="final-media" aria-hidden="true"><img src="img/instructor.jpg" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap final-in" style="width:100%" data-reveal>
+    <h2>No es solo cortar. <span>Es aprender a crecer.</span></h2>
+    <p class="lead">Seis días, de 7:30 a 10:30 a. m., en el estudio de Showy. Tu siguiente nivel empieza aquí.</p>
+    <div class="ctas"><a class="btn btn-red" href="#registro" data-cta="cierre">Separar mi cupo</a><a class="btn btn-ghost wa" href="#" data-ctx="cierre">Hablar por WhatsApp</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Showy Barber Studio · Curso 360°</span>
+    <span>WhatsApp <a class="wa" href="#" data-ctx="footer">+57 322 884 2836</a></span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-red" href="#registro" data-cta="barra-movil">Separar mi cupo</a>
+  <a class="btn btn-ghost wa" href="#" data-ctx="inversion">WhatsApp</a>
+</div>
+
+<script>
+{
+/* ====== CONFIGURACIÓN — llenar SOLO con datos reales de Showy ======
+   fechaInicio 'AAAA-MM-DD' · cierreInscripciones 'AAAA-MM-DDTHH:MM' (hora Colombia)
+   cuposTotales / cuposRestantes: números. Vacíos = la página no muestra números.
+   media: rutas o URLs de fotos (.jpg/.png/.webp) o videos (.mp4) reales para reemplazar los espacios. */
+const CONFIG = {
+  fechaInicio: '', cierreInscripciones: '', cuposTotales: null, cuposRestantes: null,
+  media: { heroVideo: '', practica: '', evoluciona: '', modulos: ['', '', '', '', '', ''] }
+};
+const WA = '573228842836';
+const MSG = {
+  hero: 'Hola, quiero conocer más sobre el Curso 360° de Showy.',
+  modulos: 'Hola, quiero conocer más sobre lo que aprenderé en el Curso 360°.',
+  inversion: 'Hola, estoy interesado en el Curso 360° y quisiera conocer cómo puedo separar mi cupo.',
+  faq: 'Hola, tengo una pregunta sobre el Curso 360° de Showy.',
+  cierre: 'Hola, quiero separar mi cupo en el Curso 360° de Showy.',
+  footer: 'Hola, quiero conocer más sobre el Curso 360° de Showy.'
+};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const waUrl = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+
+/* ---------- medición ---------- */
+window.dataLayer = window.dataLayer || [];
+const std = (meta, tt, p) => {            // eventos estándar (conversión)
+  try { if (window.fbq) fbq('track', meta, p || {}); } catch (e) {}
+  try { if (window.ttq) ttq.track(tt, p || {}); } catch (e) {}
+  window.dataLayer.push(Object.assign({ event: meta }, p || {}));
+};
+const custom = (name, p) => {              // eventos de comportamiento
+  try { if (window.fbq) fbq('trackCustom', name, p || {}); } catch (e) {}
+  window.dataLayer.push(Object.assign({ event: name }, p || {}));
+};
+
+/* ---------- media configurable ---------- */
+const mediaEl = (src, alt) => {
+  if (/\.(mp4|webm)(\?|$)/i.test(src)) {
+    const v = document.createElement('video');
+    Object.assign(v, { src, muted: true, loop: true, playsInline: true, autoplay: !reduce, preload: 'metadata' });
+    v.setAttribute('aria-hidden', 'true');
+    return v;
+  }
+  const i = new Image(); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; i.decoding = 'async';
+  return i;
+};
+if (CONFIG.media.heroVideo) { const v = mediaEl(CONFIG.media.heroVideo); v.poster = $('#heroImg').src; $('#heroImg').replaceWith(v); v.id = 'heroImg'; }
+['practica', 'evoluciona'].forEach(k => {
+  const src = CONFIG.media[k]; if (!src) return;
+  const slot = document.querySelector('[data-slot="' + k + '"]');
+  slot.classList.remove('ph'); slot.textContent = ''; slot.appendChild(mediaEl(src, ''));
+});
+
+/* ---------- WhatsApp con contexto ---------- */
+$$('.wa').forEach(a => {
+  const ctx = a.dataset.ctx || 'hero';
+  a.href = waUrl(MSG[ctx] || MSG.hero);
+  a.target = '_blank'; a.rel = 'noopener';
+  a.addEventListener('click', () => { std('Contact', 'Contact', { ubicacion: ctx }); custom('WhatsApp_Click', { ubicacion: ctx }); });
+});
+$$('[data-cta]').forEach(a => a.addEventListener('click', () => custom('CTA_Click', { ubicacion: a.dataset.cta })));
+
+/* ---------- entrada del hero ---------- */
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('loaded'), 60));
+
+/* ---------- scroll: progreso, nav, parallax, profundidad ---------- */
+const bar = $('#progress'), nav = $('#nav'), heroImg = () => $('#heroImg');
+let lastY = 0, mx = 0, my = 0, ticking = false, s50 = false, s90 = false;
+const onFrame = () => {
+  ticking = false;
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  const pct = h > 0 ? y / h : 0;
+  bar.style.transform = 'scaleX(' + pct + ')';
+  nav.classList.toggle('hide', y > lastY && y > 400);
+  lastY = y;
+  if (!s50 && pct >= .5) { s50 = true; custom('Scroll_50'); }
+  if (!s90 && pct >= .9) { s90 = true; custom('Scroll_90'); }
+  if (!reduce && y < innerHeight * 1.2) {
+    const img = heroImg();
+    if (img) img.style.transform = 'translate3d(' + (mx * -14) + 'px,' + (y * .18 + my * -10) + 'px,0)';
+  }
+};
+const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
+addEventListener('scroll', req, { passive: true });
+if (fine && !reduce) {
+  $('.hero').addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; req(); });
+}
+onFrame();
+
+/* ---------- reveal + secciones animadas ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+$$('[data-reveal]').forEach(el => io.observe(el));
+
+const once = (el, fn, th) => {
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { fn(); o.disconnect(); } }), { threshold: 0, rootMargin: '0px 0px -' + Math.round((th || .3) * 60) + '% 0px' });
+  o.observe(el);
+};
+once($('#timeline'), () => $('#timeline').classList.add('run'), .35);
+once($('#stats'), () => {
+  if (reduce) return;
+  $$('#stats [data-count]').forEach(b => {
+    const end = +b.dataset.count, t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+    b.textContent = '0'; requestAnimationFrame(step);
+  });
+}, .6);
+once($('#kitWrap'), () => $('#kitWrap').classList.add('open'), .3);
+
+/* ---------- módulos explorables ---------- */
+const mods = [
+  ['Fade y técnica', 'Degradados limpios, transiciones y manejo de máquina con corrección en vivo.'],
+  ['Tijera y estructura', 'Cortes con tijera, volumen y forma según el tipo de cabello y de rostro.'],
+  ['Styling y color', 'Acabados, peinado y color para entregar un servicio completo.'],
+  ['Tricología', 'Cómo está el cabello y el cuero cabelludo, y qué recomendarle a cada cliente.'],
+  ['Asesoría de imagen', 'Leer a la persona y proponerle el corte que le va, no solo el que pidió.'],
+  ['Negocio, marca y contenido', 'Cobrar lo que vale tu trabajo, construir tu marca y mostrarla en redes.']
+];
+const icons = [
+  '<svg viewBox="0 0 56 56" fill="none" stroke="#d42a20" stroke-width="2"><rect x="18" y="16" width="20" height="34" rx="6"/><path d="M20 16V8h16v8"/></svg>',
+  '<svg viewBox="0 0 56 56" fill="none" stroke="#d42a20" stroke-width="2"><circle cx="16" cy="40" r="6"/><circle cx="28" cy="44" r="6"/><path d="M20 35l20-26M25 38l-3-18"/></svg>',
+  '<svg viewBox="0 0 56 56" fill="none" stroke="#d42a20" stroke-width="2"><path d="M14 46c10-4 18-14 20-30M22 46c8-4 14-12 16-24M30 46c6-4 10-10 12-18"/></svg>',
+  '<svg viewBox="0 0 56 56" fill="none" stroke="#d42a20" stroke-width="2"><circle cx="24" cy="24" r="14"/><path d="M34 34l12 12"/></svg>',
+  '<svg viewBox="0 0 56 56" fill="none" stroke="#d42a20" stroke-width="2"><circle cx="28" cy="22" r="10"/><path d="M10 50c3-10 10-14 18-14s15 4 18 14"/></svg>',
+  '<svg viewBox="0 0 56 56" fill="none" stroke="#d42a20" stroke-width="2"><path d="M8 46l14-14 8 8 18-20"/><path d="M38 20h10v10"/></svg>'
+];
+const tabs = $('#tabs'), stageMedia = $('#stageMedia'), stageTxt = $('#stageTxt');
+tabs.innerHTML = mods.map((m, i) =>
+  '<button class="tab" role="tab" id="tab-' + i + '" aria-controls="stage" aria-selected="false" tabindex="-1" data-i="' + i + '">' +
+  '<span class="n">0' + (i + 1) + '</span><span class="t">' + m[0] + '</span><span class="arr" aria-hidden="true">→</span></button>'
+).join('');
+const seen = new Set();
+let cur = -1;
+const show = (i, user) => {
+  if (i === cur) return;
+  cur = i;
+  $$('.tab').forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+  $('#stage').setAttribute('aria-labelledby', 'tab-' + i);
+  const old = stageMedia.firstElementChild;
+  let el;
+  if (CONFIG.media.modulos[i]) el = mediaEl(CONFIG.media.modulos[i], 'Módulo ' + (i + 1) + ': ' + mods[i][0]);
+  else { el = document.createElement('div'); el.className = 'ph'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<b>0' + (i + 1) + '</b>' + icons[i]; }
+  el.classList.add('out');
+  stageMedia.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('out')));
+  if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 600); }
+  stageTxt.innerHTML = '<div class="meta"><span>Módulo ' + (i + 1) + ' de 6</span><span class="pips">' + mods.map((_, k) => '<i class="' + (k === i ? 'on' : '') + '"></i>').join('') + '</span></div>' +
+    '<h3>' + mods[i][0] + '</h3><p>' + mods[i][1] + '</p>' + (i === 5 ? '<span class="tag">El diferencial del Curso 360°</span>' : '');
+  stageTxt.classList.remove('swap'); void stageTxt.offsetWidth; stageTxt.classList.add('swap');
+  if (user) {
+    const t = $('#tab-' + i);
+    if (t.parentElement.scrollWidth > t.parentElement.clientWidth) t.parentElement.scrollTo({ left: t.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+    if (!seen.has(i)) { seen.add(i); custom('Module_View', { modulo: mods[i][0] }); }
+  }
+};
+tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) show(+b.dataset.i, true); });
+if (fine) tabs.addEventListener('mouseover', e => { const b = e.target.closest('.tab'); if (b) show(+b.dataset.i, true); });
+tabs.addEventListener('keydown', e => {
+  const map = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+  if (e.key in map) { e.preventDefault(); const n = (cur + map[e.key] + 6) % 6; show(n, true); $('#tab-' + n).focus(); }
+  if (e.key === 'Home') { e.preventDefault(); show(0, true); $('#tab-0').focus(); }
+  if (e.key === 'End') { e.preventDefault(); show(5, true); $('#tab-5').focus(); }
+});
+show(0, false);
+
+/* ---------- experiencia: paneles ---------- */
+$$('.act').forEach(a => {
+  const on = () => $$('.act').forEach(x => x.classList.toggle('on', x === a));
+  a.addEventListener('mouseenter', on); a.addEventListener('focus', on); a.addEventListener('click', on);
+});
+
+/* ---------- antes / después ---------- */
+const ba = $('#ba'), range = $('#baRange');
+const setP = v => ba.style.setProperty('--p', v + '%');
+range.addEventListener('input', () => setP(range.value));
+once(ba, () => {
+  if (reduce) return;
+  let t0 = null;
+  const anim = t => { if (t0 === null) t0 = t; const k = Math.min(1, (t - t0) / 1400); const v = 82 - 32 * (1 - (1 - k) ** 3); setP(v); range.value = v; if (k < 1) requestAnimationFrame(anim); };
+  setP(82); requestAnimationFrame(anim);
+}, .45);
+
+/* ---------- FAQ con animación ---------- */
+$$('#faq details').forEach(d => {
+  const s = d.querySelector('summary'), c = d.querySelector('.ans');
+  s.addEventListener('click', e => {
+    if (reduce || !c.animate) return;
+    e.preventDefault();
+    if (d.open) {
+      const h = c.offsetHeight;
+      c.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 220, easing: 'ease' }).onfinish = () => { d.open = false; };
+    } else {
+      d.open = true;
+      const h = c.offsetHeight;
+      c.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+  });
+});
+
+/* ---------- barra móvil ---------- */
+const mbar = $('#mbar');
+let heroOut = false, formIn = false;
+const upd = () => mbar.classList.toggle('show', heroOut && !formIn);
+new IntersectionObserver(es => { heroOut = !es[0].isIntersecting; upd(); }, { threshold: 0 }).observe($('.hero'));
+new IntersectionObserver(es => { formIn = es[0].isIntersecting; upd(); }, { threshold: .15 }).observe($('#inversion'));
+
+/* ---------- escasez (solo con datos reales en CONFIG) ---------- */
+const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fmt = s => { const [y, m, d] = s.split('-').map(Number); return d + ' de ' + meses[m - 1]; };
+const tot = CONFIG.cuposTotales, rest = CONFIG.cuposRestantes;
+if (CONFIG.fechaInicio) $('#announceTxt').textContent = 'Próximo grupo: inicia el ' + fmt(CONFIG.fechaInicio) + '. Grupo reducido y presencial.';
+if (Number.isFinite(tot) && Number.isFinite(rest) && tot > 0) {
+  const full = rest <= 0;
+  const txt = full ? 'Este grupo está lleno. Déjanos tus datos y te avisamos primero cuando abra el siguiente.' : 'Quedan ' + rest + ' de ' + tot + ' cupos' + (CONFIG.fechaInicio ? ' para el grupo del ' + fmt(CONFIG.fechaInicio) : '') + '.';
+  const st = $('#scarceTxt'); st.textContent = ''; const bb = document.createElement('b'); bb.textContent = txt; st.appendChild(bb);
+  $('#meter').hidden = false;
+  setTimeout(() => { $('#meterFill').style.width = Math.min(100, Math.max(0, (tot - rest) / tot * 100)) + '%'; }, 300);
+  $$('.cupo-live').forEach(s => { s.textContent = full ? 'Grupo lleno. ' : 'Quedan ' + rest + ' de ' + tot + ' cupos. '; s.hidden = false; });
+  $('#heroChip').textContent = full ? 'Grupo lleno · déjanos tus datos para el próximo' : 'Quedan ' + rest + ' de ' + tot + ' cupos' + (CONFIG.fechaInicio ? ' · inicia el ' + fmt(CONFIG.fechaInicio) : '');
+}
+if (CONFIG.cierreInscripciones) {
+  const end = Date.parse(CONFIG.cierreInscripciones + ':00-05:00'), cd = $('#countdown');
+  const tick = () => {
+    const ms = end - Date.now();
+    if (!(ms > 0)) { cd.textContent = 'Inscripciones cerradas para este grupo.'; return; }
+    cd.textContent = 'Las inscripciones cierran en ' + Math.floor(ms / 864e5) + ' d ' + Math.floor(ms / 36e5) % 24 + ' h ' + Math.floor(ms / 6e4) % 60 + ' min';
+  };
+  cd.hidden = false; tick(); setInterval(tick, 30000);
+}
+
+/* ---------- formulario ---------- */
+const form = $('#registro'), err = $('#err');
+const rules = {
+  nombre: v => v.trim().length >= 3 || 'Escribe tu nombre completo.',
+  tel: v => v.replace(/\D/g, '').length >= 10 || 'Revisa tu número: debe tener al menos 10 dígitos.',
+  ciudad: v => v.trim().length >= 2 || 'Escribe tu ciudad.',
+  perfil: v => !!v || 'Elige la opción que más se parezca a ti.'
+};
+const check = id => {
+  const el = $('#' + id), r = rules[id](el.value), ok = r === true;
+  el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+  el.classList.toggle('ok-field', ok);
+  $('#e-' + id).textContent = ok ? '' : r;
+  return ok;
+};
+let started = false;
+form.addEventListener('focusin', () => { if (!started) { started = true; custom('Form_Start'); } });
+Object.keys(rules).forEach(id => {
+  const el = $('#' + id);
+  el.addEventListener('blur', () => { if (el.value) check(id); });
+  el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(id); });
+  el.addEventListener('change', () => { if (id === 'perfil') check(id); });
+});
+const dlink = $('#dlink');
+dlink.addEventListener('click', () => { std('Contact', 'Contact', { ubicacion: 'formulario' }); custom('WhatsApp_Click', { ubicacion: 'formulario' }); });
+let sent = false;
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = Object.keys(rules).filter(id => !check(id));
+  if (bad.length) { err.textContent = 'Revisa los campos marcados.'; $('#' + bad[0]).focus(); return; }
+  if (!$('#ok').checked) { err.textContent = 'Necesitamos tu autorización para escribirte por WhatsApp.'; $('#ok').focus(); return; }
+  err.textContent = '';
+  const btn = $('#sendBtn'); btn.classList.add('busy'); btn.disabled = true; $('#sendTxt').textContent = 'Preparando tu mensaje…';
+  const nombre = $('#nombre').value.trim();
+  const msg = 'Hola, quiero mi cupo en el Curso 360° de Showy.\nNombre: ' + nombre + '\nWhatsApp: ' + $('#tel').value.trim() + '\nCiudad: ' + $('#ciudad').value.trim() + '\nPerfil: ' + $('#perfil').value;
+  setTimeout(() => {
+    if (!sent) { sent = true; std('Lead', 'SubmitForm', { content_name: 'Curso 360' }); }
+    $('#dname').textContent = nombre.split(' ')[0];
+    dlink.href = waUrl(msg);
+    $('#fbody').style.display = 'none';
+    $('#done').classList.add('on');
+    btn.classList.remove('busy'); btn.disabled = false; $('#sendTxt').textContent = 'Separar mi cupo';
+    dlink.focus();
+  }, reduce ? 0 : 550);
+});
+$('#editBtn').addEventListener('click', () => { $('#done').classList.remove('on'); $('#fbody').style.display = 'grid'; $('#nombre').focus(); });
+}
+</script>
+</body>
+</html>
